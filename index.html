@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서준혁 | 변호사 포트폴리오</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1f3c;
+      --navy-mid: #1a3460;
+      --navy-light: #2a4a80;
+      --gold: #b8972a;
+      --gold-light: #d4af37;
+      --gold-pale: #f5edc8;
+      --white: #ffffff;
+      --off-white: #f8f6f1;
+      --text-dark: #1a1a2e;
+      --text-mid: #3d3d5c;
+      --border: #ddd8c8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: var(--off-white); color: var(--text-dark); line-height: 1.7; }
+
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: var(--navy); border-bottom: 2px solid var(--gold);
+      padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 60px;
+    }
+    .nav-logo { font-family: 'Noto Serif KR', serif; font-size: 1.05rem; font-weight: 700; color: var(--gold-light); letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+      display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    #hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(184,151,42,0.12) 0%, transparent 60%); }
+    .hero-inner { text-align: center; position: relative; z-index: 1; padding: 40px 24px; }
+    .hero-badge { display: inline-block; border: 1px solid var(--gold); color: var(--gold-light); font-size: 0.75rem; letter-spacing: 3px; font-weight: 500; padding: 6px 20px; border-radius: 2px; margin-bottom: 28px; text-transform: uppercase; }
+    .hero-name { font-family: 'Noto Serif KR', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); color: var(--white); font-weight: 700; letter-spacing: 6px; margin-bottom: 16px; }
+    .hero-title { font-size: 1.05rem; color: var(--gold-pale); letter-spacing: 2px; margin-bottom: 12px; font-weight: 300; }
+    .hero-sub { font-size: 0.88rem; color: rgba(255,255,255,0.55); letter-spacing: 1px; margin-bottom: 48px; }
+    .hero-divider { width: 60px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto 48px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 52px; }
+    .hero-tag { background: rgba(255,255,255,0.06); border: 1px solid rgba(184,151,42,0.35); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 16px; border-radius: 2px; }
+    .hero-cta { display: inline-block; background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); color: var(--navy); font-weight: 700; padding: 14px 40px; border-radius: 2px; text-decoration: none; font-size: 0.9rem; letter-spacing: 1.5px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(184,151,42,0.35); }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(184,151,42,0.5); }
+
+    section { padding: 96px 24px; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .section-label { font-size: 0.72rem; letter-spacing: 4px; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+    .section-title { font-family: 'Noto Serif KR', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy); font-weight: 700; margin-bottom: 12px; }
+    .section-line { width: 48px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); margin-bottom: 48px; border-radius: 2px; }
+
+    #cases { background: var(--white); }
+    .case-card { border: 1px solid var(--border); border-left: 4px solid var(--gold); background: var(--off-white); border-radius: 4px; padding: 32px 36px; margin-bottom: 28px; transition: box-shadow 0.25s, transform 0.25s; }
+    .case-card:hover { box-shadow: 0 6px 28px rgba(13,31,60,0.1); transform: translateY(-2px); }
+    .case-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .case-court { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; color: var(--white); background: var(--navy-mid); padding: 3px 12px; border-radius: 2px; }
+    .case-result { font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; padding: 3px 12px; border-radius: 2px; }
+    .result-win { background: #e8f5e9; color: #2e7d32; }
+    .result-ongoing { background: #fff8e1; color: #f57f17; }
+    .case-title { font-family: 'Noto Serif KR', serif; font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .case-body { font-size: 0.9rem; color: var(--text-mid); line-height: 1.85; }
+    .case-highlight { margin-top: 14px; padding: 12px 16px; background: var(--gold-pale); border-left: 3px solid var(--gold); font-size: 0.85rem; color: var(--text-dark); border-radius: 0 2px 2px 0; }
+
+    .cases-table-wrap { overflow-x: auto; margin-top: 36px; }
+    .cases-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .cases-table thead tr { background: var(--navy); color: var(--white); }
+    .cases-table th { padding: 12px 16px; text-align: left; font-weight: 600; letter-spacing: 0.5px; font-size: 0.78rem; }
+    .cases-table tbody tr { border-bottom: 1px solid var(--border); }
+    .cases-table tbody tr:hover { background: var(--gold-pale); }
+    .cases-table td { padding: 12px 16px; color: var(--text-mid); }
+    .badge-small { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 0.7rem; font-weight: 700; }
+
+    #education { background: var(--off-white); }
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .edu-card { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--gold); border-radius: 4px; padding: 28px; }
+    .edu-period { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: var(--gold); margin-bottom: 6px; }
+    .edu-school { font-family: 'Noto Serif KR', serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .edu-degree { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 14px; }
+    .edu-achievements { list-style: none; }
+    .edu-achievements li { font-size: 0.83rem; color: var(--text-mid); padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 8px; }
+    .edu-achievements li:last-child { border: none; }
+    .edu-achievements li::before { content: '▸'; color: var(--gold); flex-shrink: 0; }
+
+    #ip { background: var(--navy); }
+    #ip .section-title { color: var(--white); }
+    #ip .section-label { color: var(--gold-light); }
+    .ip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .ip-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(184,151,42,0.3); border-radius: 4px; padding: 28px; transition: background 0.2s; }
+    .ip-card:hover { background: rgba(255,255,255,0.09); }
+    .ip-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 4px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .ip-card-title { font-family: 'Noto Serif KR', serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .ip-card-body { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.8; }
+    .ip-card-tag { display: inline-block; margin-top: 14px; background: rgba(184,151,42,0.2); border: 1px solid var(--gold); color: var(--gold-light); font-size: 0.72rem; padding: 4px 12px; border-radius: 2px; }
+    .paper-box { margin-top: 40px; background: rgba(255,255,255,0.05); border: 1px solid rgba(184,151,42,0.4); border-left: 4px solid var(--gold); border-radius: 4px; padding: 28px 32px; }
+    .paper-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+    .paper-title { font-family: 'Noto Serif KR', serif; font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 10px; line-height: 1.5; }
+    .paper-body { font-size: 0.87rem; color: rgba(255,255,255,0.65); line-height: 1.85; }
+
+    footer { background: var(--text-dark); padding: 48px 24px; text-align: center; }
+    .footer-name { font-family: 'Noto Serif KR', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold-light); letter-spacing: 4px; margin-bottom: 8px; }
+    .footer-sub { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { gap: 18px; }
+      section { padding: 64px 20px; }
+      .case-card { padding: 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">서 준 혁</div>
+  <ul class="nav-links">
+    <li><a href="#cases">업무사례</a></li>
+    <li><a href="#education">학력</a></li>
+    <li><a href="#ip">IP·수상</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Attorney at Law</div>
+    <h1 class="hero-name">서 준 혁</h1>
+    <p class="hero-title">연세대학교 법학전문대학원 13기 · 변호사</p>
+    <p class="hero-sub">공익법무관 · 대전고등검찰청 | 변리사 수습 중</p>
+    <div class="hero-divider"></div>
+    <div class="hero-tags">
+      <span class="hero-tag">민·상사 소송</span>
+      <span class="hero-tag">국가소송·공공계약</span>
+      <span class="hero-tag">지식재산권</span>
+      <span class="hero-tag">엔터테인먼트법</span>
+      <span class="hero-tag">작곡과 복수전공</span>
+    </div>
+    <a href="#cases" class="hero-cta">업무 사례 보기</a>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="section-inner">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">주요 업무 사례</h2>
+    <div class="section-line"></div>
+
+    <div class="case-card">
+      <div class="case-meta">
+        <span class="case-court">서울중앙지법 2023가단5477247</span>
+        <span class="case-result result-win">전부승소 확정</span>
+      </div>
+      <h3 class="case-title">사해행위취소소송 — 예금주명의신탁 법리 적용</h3>
+      <p class="case-body">체납자가 배우자 명의 계좌로 부동산 매매대금을 지급받은 사안에서, 서울고등검찰청·중부지방국세청은 증거 불충분을 이유로 소 취하를 요청하였습니다. 소송기록을 면밀히 검토한 결과 '증여' 대신 예금주명의신탁 법리를 적용하면 승소 여지가 있다는 대안을 구상, 대법원 2017다290057 판례를 원용하여 피고의 가액배상 책임을 주장하고 두 기관이 소송을 계속하도록 설득하였습니다.</p>
+      <div class="case-highlight">✦ 일부승소 → 항소기각·상고기각으로 확정<br>✦ 2025년도 37기 공익법무관 직무교육 강의 사례로 채택</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-meta">
+        <span class="case-court">대전고등법원 2025나1069</span>
+        <span class="case-result result-ongoing">항소심 진행 중</span>
+      </div>
+      <h3 class="case-title">IT 용역계약 위약금 — 위약벌 vs. 손해배상액의 예정</h3>
+      <p class="case-body">약 500억 원 규모 정보시스템 유지관리 용역계약에서 부과된 약 15억 원 위약금 분쟁입니다. 제1심이 위약금을 손해배상액의 예정으로 보아 감액하자, 저는 위약벌로 인정받을 가능성을 발견하고 200쪽 분량의 RFP·계약내용·대법원 판례·해외 법제·국내 논문을 총망라하여 논거를 구성, 항소를 이끌어냈습니다. 현재 법무법인(유한) 광장을 상대로 직접 수행 중입니다.</p>
+      <div class="case-highlight">✦ 2025 송무담당 공익법무관 워크숍 우수사례 선정<br>✦ 전국 법무관 대상 사례 발표</div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-meta">
+        <span class="case-court">대법원 2025두33939</span>
+        <span class="case-result result-win">전부승소 확정</span>
+      </div>
+      <h3 class="case-title">직위해제처분 무효확인 행정소송</h3>
+      <p class="case-body">대전고등검찰청 재직 중 직접 수행한 행정소송으로 대법원에서 전부승소·확정되었습니다. 후속 국가배상청구(서울고법 2025누8975)에서도 1심 전부승소를 이끌어내었습니다.</p>
+    </div>
+
+    <div class="cases-table-wrap">
+      <table class="cases-table">
+        <thead>
+          <tr><th>사건번호</th><th>사건 개요</th><th>현황</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>대전고법 2025나1069</td><td>IT 용역계약 위약금 (국가정보자원관리원)</td><td><span class="badge-small result-ongoing">계류중</span></td></tr>
+          <tr><td>대전고법 2025나1094</td><td>예금주명의신탁 사해행위취소 (대전지방국세청)</td><td><span class="badge-small result-ongoing">계류중</span></td></tr>
+          <tr><td>대전지법 2024가합207736</td><td>전세사기 관련 국가배상 (국회사무처)</td><td><span class="badge-small result-ongoing">계류중</span></td></tr>
+          <tr><td>대법원 2025두33939</td><td>직위해제처분 무효확인</td><td><span class="badge-small result-win">전부승소 확정</span></td></tr>
+          <tr><td>서울고법 2025누8975</td><td>위법 직위해제 국가배상</td><td><span class="badge-small result-win">1심 전부승소</span></td></tr>
+          <tr><td>행정심판</td><td>수사기록 정보공개청구</td><td><span class="badge-small result-win">전부승소</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-inner">
+    <p class="section-label">Education</p>
+    <h2 class="section-title">학력 및 성적</h2>
+    <div class="section-line"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <p class="edu-period">2018 – 2022</p>
+        <p class="edu-school">연세대학교</p>
+        <p class="edu-degree">정책학 전공 · 작곡 복수전공</p>
+        <ul class="edu-achievements">
+          <li>졸업 GPA 4.27 / 4.5</li>
+          <li>학과 졸업 3등 (졸업우수생)</li>
+          <li>민사법2, 민사소송론 A+</li>
+          <li>특허법의 이해, 대중문화와 법 A+</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <p class="edu-period">2022 – 2025</p>
+        <p class="edu-school">연세대학교 법학전문대학원</p>
+        <p class="edu-degree">13기 수료</p>
+        <ul class="edu-achievements">
+          <li>계약법II · 민사소송법I·II A0–A+</li>
+          <li>지적재산권법개론 · 저작권법 A+</li>
+          <li>변호사시험 민사법 사례형 상위 8%</li>
+          <li>최고 석차 24등 (2-1학기 기준)</li>
+        </ul>
+      </div>
+      <div class="edu-card">
+        <p class="edu-period">2025 – 현재</p>
+        <p class="edu-school">공익법무관</p>
+        <p class="edu-degree">법무부 → 대전고등검찰청</p>
+        <ul class="edu-achievements">
+          <li>국가소송 직접 수행 및 소송지휘</li>
+          <li>특허소송실무연구회</li>
+          <li>행정심판위원회 · 구상권행사심의위원회</li>
+          <li>변리사 실무수습 이수 중 (2026 완료 예정)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ip">
+  <div class="section-inner">
+    <p class="section-label">IP &amp; Awards</p>
+    <h2 class="section-title">지식재산권 · 수상 경력</h2>
+    <div class="section-line"></div>
+    <div class="ip-grid">
+      <div class="ip-card">
+        <div class="ip-icon">🏆</div>
+        <h3 class="ip-card-title">제15회 저작권 우수 논문 공모전 대상</h3>
+        <p class="ip-card-body">문화체육관광부 장관상 수상. 현대 예술과 저작권법의 경계를 다룬 논문으로 최우수 평가를 받았습니다.</p>
+        <span class="ip-card-tag">문화체육관광부 장관상</span>
+      </div>
+      <div class="ip-card">
+        <div class="ip-icon">📖</div>
+        <h3 class="ip-card-title">「계간 저작권」 논문 게재</h3>
+        <p class="ip-card-body">우연성·불확정성 음악을 중심으로 현대 예술 저작자 문제를 법철학적으로 분석. 공식 학술지에 게재되었습니다.</p>
+        <span class="ip-card-tag">학술지 게재</span>
+      </div>
+      <div class="ip-card">
+        <div class="ip-icon">⚖️</div>
+        <h3 class="ip-card-title">변리사 자격 취득 중</h3>
+        <p class="ip-card-body">변리사 실무수습 집합교육 절반 이수 완료. 2026년 하반기 나머지 과정 이수 후 자격 취득 예정입니다.</p>
+        <span class="ip-card-tag">2026 취득 예정</span>
+      </div>
+    </div>
+    <div class="paper-box">
+      <p class="paper-label">Published Paper</p>
+      <h3 class="paper-title">《현대 예술의 저작자에 대한 저작권법적 고찰 — 우연성·불확정성 음악을 중심으로 —》</h3>
+      <p class="paper-body">작곡과 복수전공 경험을 바탕으로, 일부 현대음악 작곡가가 현행 저작권법상 저작자로 인정되기 어렵다는 문제를 발굴하였습니다. '아이디어-표현 이분법'의 한계를 규명하고, 미국 법학자의 저작권적 인과이론(Copyright Causation)을 국내 법체계에 적용하는 방안을 대안으로 제시하여 심사위원단으로부터 높은 평가를 받았습니다. 지도교수님의 저서 《공정이용의 역설》 공동 검토로 이어졌습니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-name">서 준 혁</p>
+  <p class="footer-sub">연세대학교 법학전문대학원 13기 · 변호사</p>
+</footer>
+
+</body>
+</html>
